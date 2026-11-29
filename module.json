@@ -1,7 +1,7 @@
 {
   "id": "silentcatfarts-shared-assets",
   "title": "Silentcatfart's Shared Assets",
-  "version": "2.15.0",
+  "version": "2.16.0",
   "compatibility": {
     "minimum": "13",
     "verified": "14"
@@ -279,6 +279,18 @@
       }
     },
     {
+      "name": "dolmenwood-journals",
+      "label": "Dolmenwood Journals",
+      "path": "packs/dolmenwood-journals",
+      "type": "JournalEntry",
+      "system": "dolmenwood",
+      "ownership": {
+        "PLAYER": "NONE",
+        "TRUSTED": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
       "name": "dolmenwood-nexus",
       "label": "Dolmenwood Nexus",
       "path": "packs/dolmenwood-nexus",
@@ -442,6 +454,7 @@
         "dolmenwood-items",
         "dolmenwood-adventures",
         "dolmenwood-tables",
+        "dolmenwood-journals",
         "dolmenwood-nexus",
         "dolmenwood-macros",
         "dolmenwood-player-items",
