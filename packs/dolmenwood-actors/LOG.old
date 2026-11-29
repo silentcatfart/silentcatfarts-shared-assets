@@ -1,5 +1,21 @@
-2026/11/27-08:07:06.060231 7e95ea3fc640 Recovering log #347
-2026/11/27-08:07:06.060283 7e95ea3fc640 Level-0 table #349: started
-2026/11/27-08:07:06.063911 7e95ea3fc640 Level-0 table #349: 483 bytes OK
-2026/11/27-08:07:06.072247 7e95ea3fc640 Delete type=0 #347
-2026/11/27-08:07:06.072270 7e95ea3fc640 Delete type=3 #346
+2026/11/27-08:31:55.719378 7bbe3bfff640 Recovering log #352
+2026/11/27-08:31:55.728185 7bbe3bfff640 Delete type=0 #352
+2026/11/27-08:31:55.728207 7bbe3bfff640 Delete type=3 #351
+2026/11/27-08:32:16.425993 7bbe39fc0640 Level-0 table #356: started
+2026/11/27-08:32:16.426012 7bbe39fc0640 Level-0 table #356: 0 bytes OK
+2026/11/27-08:32:16.432796 7bbe39fc0640 Delete type=0 #354
+2026/11/27-08:32:16.440010 7bbe39fc0640 Manual compaction at level-0 from '!actors!33c3ZVknSfQ7sKp9' @ 72057594037927935 : 1 .. '!folders!ojIdB9o5wqImxfPN' @ 0 : 0; will stop at '!folders!vB7bGk24ltWUJpY7' @ 2426 : 0
+2026/11/27-08:32:16.440017 7bbe39fc0640 Compacting 1@0 + 0@1 files
+2026/11/27-08:32:16.443179 7bbe39fc0640 Generated table #357@0: 11 keys, 483 bytes
+2026/11/27-08:32:16.443190 7bbe39fc0640 Compacted 1@0 + 0@1 files => 483 bytes
+2026/11/27-08:32:16.446834 7bbe39fc0640 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/11/27-08:32:16.446886 7bbe39fc0640 Delete type=2 #349
+2026/11/27-08:32:16.450227 7bbe39fc0640 Manual compaction at level-0 from '!folders!vB7bGk24ltWUJpY7' @ 2426 : 0 .. '!folders!ojIdB9o5wqImxfPN' @ 0 : 0; will stop at (end)
+2026/11/27-08:32:16.450533 7bbe39fc0640 Manual compaction at level-1 from '!actors!33c3ZVknSfQ7sKp9' @ 72057594037927935 : 1 .. '!folders!ojIdB9o5wqImxfPN' @ 0 : 0; will stop at '!folders!vB7bGk24ltWUJpY7' @ 2426 : 0
+2026/11/27-08:32:16.450538 7bbe39fc0640 Compacting 1@1 + 1@2 files
+2026/11/27-08:32:16.455816 7bbe39fc0640 Generated table #358@1: 76 keys, 96246 bytes
+2026/11/27-08:32:16.455828 7bbe39fc0640 Compacted 1@1 + 1@2 files => 96246 bytes
+2026/11/27-08:32:16.458528 7bbe39fc0640 compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/11/27-08:32:16.458593 7bbe39fc0640 Delete type=2 #317
+2026/11/27-08:32:16.458635 7bbe39fc0640 Delete type=2 #357
+2026/11/27-08:32:16.464975 7bbe39fc0640 Manual compaction at level-1 from '!folders!vB7bGk24ltWUJpY7' @ 2426 : 0 .. '!folders!ojIdB9o5wqImxfPN' @ 0 : 0; will stop at (end)

@@ -1,3 +1,24 @@
-2026/11/27-08:07:05.403947 7b5c73fff640 Recovering log #359
-2026/11/27-08:07:05.411575 7b5c73fff640 Delete type=0 #359
-2026/11/27-08:07:05.411595 7b5c73fff640 Delete type=3 #358
+2026/11/27-08:31:55.747727 7bbe88bff640 Recovering log #364
+2026/11/27-08:31:55.756019 7bbe88bff640 Level-0 table #366: started
+2026/11/27-08:31:55.770865 7bbe88bff640 Level-0 table #366: 455286 bytes OK
+2026/11/27-08:31:55.779449 7bbe88bff640 Delete type=0 #364
+2026/11/27-08:31:55.780242 7bbe88bff640 Delete type=3 #362
+2026/11/27-08:32:16.642247 7bbe39fc0640 Level-0 table #369: started
+2026/11/27-08:32:16.642267 7bbe39fc0640 Level-0 table #369: 0 bytes OK
+2026/11/27-08:32:16.653249 7bbe39fc0640 Delete type=0 #367
+2026/11/27-08:32:16.653345 7bbe39fc0640 Manual compaction at level-0 from '!adventures!JQxt7Ds4aRrUs8IL' @ 72057594037927935 : 1 .. '!adventures!JQxt7Ds4aRrUs8IL' @ 0 : 0; will stop at '!adventures!JQxt7Ds4aRrUs8IL' @ 17 : 1
+2026/11/27-08:32:16.653349 7bbe39fc0640 Compacting 2@0 + 0@1 files
+2026/11/27-08:32:16.668606 7bbe39fc0640 Generated table #370@0: 1 keys, 455286 bytes
+2026/11/27-08:32:16.668624 7bbe39fc0640 Compacted 2@0 + 0@1 files => 455286 bytes
+2026/11/27-08:32:16.672031 7bbe39fc0640 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/11/27-08:32:16.672122 7bbe39fc0640 Delete type=2 #363
+2026/11/27-08:32:16.672210 7bbe39fc0640 Delete type=2 #366
+2026/11/27-08:32:16.698329 7bbe39fc0640 Manual compaction at level-0 from '!adventures!JQxt7Ds4aRrUs8IL' @ 17 : 1 .. '!adventures!JQxt7Ds4aRrUs8IL' @ 0 : 0; will stop at (end)
+2026/11/27-08:32:16.698672 7bbe39fc0640 Manual compaction at level-1 from '!adventures!JQxt7Ds4aRrUs8IL' @ 72057594037927935 : 1 .. '!adventures!JQxt7Ds4aRrUs8IL' @ 0 : 0; will stop at '!adventures!JQxt7Ds4aRrUs8IL' @ 18 : 1
+2026/11/27-08:32:16.698680 7bbe39fc0640 Compacting 1@1 + 1@2 files
+2026/11/27-08:32:16.716992 7bbe39fc0640 Generated table #371@1: 1 keys, 455286 bytes
+2026/11/27-08:32:16.717011 7bbe39fc0640 Compacted 1@1 + 1@2 files => 455286 bytes
+2026/11/27-08:32:16.719875 7bbe39fc0640 compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/11/27-08:32:16.719960 7bbe39fc0640 Delete type=2 #357
+2026/11/27-08:32:16.720064 7bbe39fc0640 Delete type=2 #370
+2026/11/27-08:32:16.720113 7bbe39fc0640 Manual compaction at level-1 from '!adventures!JQxt7Ds4aRrUs8IL' @ 18 : 1 .. '!adventures!JQxt7Ds4aRrUs8IL' @ 0 : 0; will stop at (end)
