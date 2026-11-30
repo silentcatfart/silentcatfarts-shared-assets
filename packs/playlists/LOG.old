@@ -1,3 +1,15 @@
-2026/11/29-15:59:23.502322 7162a37fe640 Recovering log #2347
-2026/11/29-15:59:23.511398 7162a37fe640 Delete type=3 #2345
-2026/11/29-15:59:23.511427 7162a37fe640 Delete type=0 #2347
+2026/11/30-07:26:55.961279 760b9e3fd640 Recovering log #2363
+2026/11/30-07:26:55.971841 760b9e3fd640 Delete type=0 #2363
+2026/11/30-07:26:55.971885 760b9e3fd640 Delete type=3 #2362
+2026/11/30-07:26:55.982189 760b9d3fb640 Level-0 table #2367: started
+2026/11/30-07:26:55.986445 760b9d3fb640 Level-0 table #2367: 2925 bytes OK
+2026/11/30-07:26:55.989866 760b9d3fb640 Delete type=0 #2365
+2026/11/30-07:26:55.989930 760b9d3fb640 Manual compaction at level-0 from '\x00' @ 72057594037927935 : 1 .. '\xc3\xbf' @ 0 : 0; will stop at (end)
+2026/11/30-07:26:55.989954 760b9d3fb640 Manual compaction at level-1 from '\x00' @ 72057594037927935 : 1 .. '\xc3\xbf' @ 0 : 0; will stop at '!playlists.sounds!WLFKhM34HD2XjrSq.w3KFIjogEZSEu13w' @ 6816 : 1
+2026/11/30-07:26:55.989959 760b9d3fb640 Compacting 1@1 + 1@2 files
+2026/11/30-07:26:55.996927 760b9d3fb640 Generated table #2368@1: 932 keys, 134337 bytes
+2026/11/30-07:26:55.996941 760b9d3fb640 Compacted 1@1 + 1@2 files => 134337 bytes
+2026/11/30-07:26:56.001337 760b9d3fb640 compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/11/30-07:26:56.001422 760b9d3fb640 Delete type=2 #2359
+2026/11/30-07:26:56.001475 760b9d3fb640 Delete type=2 #2367
+2026/11/30-07:26:56.001530 760b9d3fb640 Manual compaction at level-1 from '!playlists.sounds!WLFKhM34HD2XjrSq.w3KFIjogEZSEu13w' @ 6816 : 1 .. '\xc3\xbf' @ 0 : 0; will stop at (end)
