@@ -2,16 +2,6 @@
   "systemId": "dolmenwood",
   "exportedAt": "2026-11-05T21:48:07.618Z",
   "settings": {
-    "always-hp.add-defeated": true,
-    "always-hp.allow-negative": false,
-    "always-hp.clear-savingthrows": false,
-    "always-hp.load-option": "gm",
-    "always-hp.maxresource": "hp.max",
-    "always-hp.resourcename": "hp.value",
-    "always-hp.show-savingthrows": false,
-    "always-hp.tempmaxresource": "",
-    "always-hp.tempresource": "",
-    "always-hp.wounds-system": false,
     "audio-codex.minimumRole": 4,
     "audio-codex.roots": [
       {
