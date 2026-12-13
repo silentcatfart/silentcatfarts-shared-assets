@@ -1,8 +1,3 @@
-2026/12/11-10:39:47.562861 7f35227ed640 Recovering log #385
-2026/12/11-10:39:47.572778 7f35227ed640 Delete type=3 #383
-2026/12/11-10:39:47.572808 7f35227ed640 Delete type=0 #385
-2026/12/11-13:27:22.088509 7f35208d7640 Level-0 table #390: started
-2026/12/11-13:27:22.088536 7f35208d7640 Level-0 table #390: 0 bytes OK
-2026/12/11-13:27:22.092122 7f35208d7640 Delete type=0 #388
-2026/12/11-13:27:22.095739 7f35208d7640 Manual compaction at level-0 from '!folders!QMss6Z1yDQj9a4fR' @ 72057594037927935 : 1 .. '!macros!hotbarSetupDw0x1' @ 0 : 0; will stop at (end)
-2026/12/11-13:27:22.106560 7f35208d7640 Manual compaction at level-1 from '!folders!QMss6Z1yDQj9a4fR' @ 72057594037927935 : 1 .. '!macros!hotbarSetupDw0x1' @ 0 : 0; will stop at (end)
+2026/12/13-17:25:10.732785 75ba52fee640 Recovering log #392
+2026/12/13-17:25:10.740755 75ba52fee640 Delete type=0 #392
+2026/12/13-17:25:10.740782 75ba52fee640 Delete type=3 #391

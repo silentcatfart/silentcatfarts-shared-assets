@@ -1,7 +1,7 @@
 {
   "id": "silentcatfarts-shared-assets",
   "title": "Silentcatfart's Shared Assets",
-  "version": "2.16.2",
+  "version": "2.17.0",
   "compatibility": {
     "minimum": "13",
     "verified": "14"
@@ -17,7 +17,8 @@
   "esmodules": [
     "scripts/dolmenwood-ability-scores.mjs",
     "scripts/dolmenwood-dark-sight.mjs",
-    "scripts/dolmenwood-adventurer-tokens.mjs"
+    "scripts/dolmenwood-adventurer-tokens.mjs",
+    "scripts/dolmenwood-polyglot.mjs"
   ],
   "packs": [
     {
