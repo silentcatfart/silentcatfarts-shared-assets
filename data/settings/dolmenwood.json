@@ -54,7 +54,7 @@
     "augur-nexus.playerSceneViewing": "all",
     "augur-nexus.playerShipVisibility": "explicit",
     "augur-nexus.trackShipLocationFromMarkers": true,
-    "core.animateRollTable": true,
+    "core.animateRollTable": false,
     "core.combatTrackerConfig": {
       "resource": "hp.value",
       "skipDefeated": false,
@@ -198,7 +198,7 @@
     "dice-calculator.rightClickCommand": "decrease",
     "dice-so-nice.allowInteractivity": true,
     "dice-so-nice.animateInlineRoll": true,
-    "dice-so-nice.animateRollTable": false,
+    "dice-so-nice.animateRollTable": true,
     "dice-so-nice.diceCanBeFlipped": true,
     "dice-so-nice.disabledDuringCombat": false,
     "dice-so-nice.disabledForInitiative": false,
