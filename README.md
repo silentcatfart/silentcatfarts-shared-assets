@@ -42,3 +42,18 @@ Needs the Dolmenwood system and the Dolmenwood Premium Game module.
    Character Details and Roll Starting Equipment on every player's hotbar, as launchers that always run the
    compendium's current version. Run it again after adding a player. Players build characters with those three, in
    that order (a GM must be online to hand out the starting kit).
+
+## Camping in Dolmenwood
+
+The GM's **Camping Procedure** macro (Dolmenwood Macros) runs a night in the wilds (Player's Book p158–159). Run it once a
+night: everything after the set-up window happens on the one chat card it posts.
+
+1. Add the party to the party viewer, run the macro and choose each character's jobs, bedding and watch. Season, wet
+   weather and bedding are filled in. The night's length and watches follow from the number of watches, so that each
+   watcher sleeps at least 6 hours. Firewood bundles in inventories can be burned.
+2. Players click their own buttons on the card: fetch firewood, cook, entertain, stay awake on watch, and sleep. The GM
+   can click any of them.
+3. The GM clicks **Night falls**, **Encounter over: back to sleep** (if there was one) and **Morning**, which heals good
+   sleepers and exhausts bad ones. The encounter check is whispered to the GM.
+
+Falling asleep on watch is an optional rule, and the macro always uses it.
