@@ -231,6 +231,7 @@
     "dolmenwood.showDungeonTracker": true,
     "dolmenwood.showPartyViewer": true,
     "dolmenwood.significantLoad": 50,
+    "dolmenwood.tokenLights": false,
     "light-sources.restrictPlayerControl": false,
     "light-sources.allowFreeForAllDrop": true,
     "light-sources.announceLit": true,

@@ -57,6 +57,59 @@
       "removedPatterns": []
     },
     {
+      "id": "Compendium.dolmenwood-premiumgame.dpb-items.Item.C3BUYxJ97WZujMTj",
+      "uuid": "Compendium.dolmenwood-premiumgame.dpb-items.Item.C3BUYxJ97WZujMTj",
+      "name": "Torch",
+      "img": "icons/sundries/lights/torch-brown-lit.webp",
+      "type": "Item",
+      "managedBy": null,
+      "consume": "copy",
+      "fuel": null,
+      "freeForAll": false,
+      "coverable": false,
+      "droppable": true,
+      "hudHidden": false,
+      "discardSpent": false,
+      "durationMode": "world",
+      "durationMinutes": 60,
+      "endingMinutes": 10,
+      "patterns": [
+        {
+          "id": "cnXZWe1tvYudLLmg",
+          "name": "Burning",
+          "light": {
+            "dim": 30,
+            "bright": 15,
+            "color": "#ff8a2a",
+            "alpha": 0.4,
+            "animation": {
+              "type": "torch",
+              "speed": 5,
+              "intensity": 5,
+              "reverse": false
+            },
+            "negative": false,
+            "angle": 360,
+            "advanced": null,
+            "ending": {
+              "dim": 18,
+              "bright": 8,
+              "color": "#ff8a2a",
+              "alpha": 0.4,
+              "animation": {
+                "type": "torch",
+                "speed": 5,
+                "intensity": 5,
+                "reverse": false
+              }
+            }
+          }
+        }
+      ],
+      "removed": false,
+      "removedPatterns": []
+    },
+    {
       "id": "Compendium.dolmenwood-premiumgame.dpb-items.Item.kPyhqQ1AtY9XkhST",
       "uuid": "Compendium.dolmenwood-premiumgame.dpb-items.Item.kPyhqQ1AtY9XkhST",
       "name": "Candle (10)",
@@ -110,6 +163,59 @@
       "removedPatterns": []
     },
     {
+      "id": "Compendium.dolmenwood-premiumgame.dpb-items.Item.bR5if22zKZgTKaKZ",
+      "uuid": "Compendium.dolmenwood-premiumgame.dpb-items.Item.bR5if22zKZgTKaKZ",
+      "name": "Candle",
+      "img": "icons/sundries/lights/candle-lit-yellow.webp",
+      "type": "Item",
+      "managedBy": null,
+      "consume": "copy",
+      "fuel": null,
+      "freeForAll": false,
+      "coverable": false,
+      "droppable": true,
+      "hudHidden": false,
+      "discardSpent": false,
+      "durationMode": "world",
+      "durationMinutes": 60,
+      "endingMinutes": 10,
+      "patterns": [
+        {
+          "id": "qsYXkk01DAugKfjF",
+          "name": "Burning",
+          "light": {
+            "dim": 5,
+            "bright": 0,
+            "color": "#ffc46b",
+            "alpha": 0.4,
+            "animation": {
+              "type": "flame",
+              "speed": 3,
+              "intensity": 3,
+              "reverse": false
+            },
+            "negative": false,
+            "angle": 360,
+            "advanced": null,
+            "ending": {
+              "dim": 3,
+              "bright": 0,
+              "color": "#ffc46b",
+              "alpha": 0.4,
+              "animation": {
+                "type": "flame",
+                "speed": 3,
+                "intensity": 3,
+                "reverse": false
+              }
+            }
+          }
+        }
+      ],
+      "removed": false,
+      "removedPatterns": []
+    },
+    {
       "id": "Compendium.dolmenwood-premiumgame.dpb-items.Item.dTYe4yhzlzCcbDwL",
       "uuid": "Compendium.dolmenwood-premiumgame.dpb-items.Item.dTYe4yhzlzCcbDwL",
       "name": "Lantern (Hooded)",
@@ -120,7 +226,7 @@
       "fuel": {
         "uuid": "Compendium.dolmenwood-premiumgame.dpb-items.Item.8CLdmdwMU5pTTCQJ",
         "name": "Oil Flask",
-        "type": "Item"
+        "type": "Consumable"
       },
       "freeForAll": false,
       "coverable": false,
@@ -177,7 +283,7 @@
       "fuel": {
         "uuid": "Compendium.dolmenwood-premiumgame.dpb-items.Item.8CLdmdwMU5pTTCQJ",
         "name": "Oil Flask",
-        "type": "Item"
+        "type": "Consumable"
       },
       "freeForAll": false,
       "coverable": false,

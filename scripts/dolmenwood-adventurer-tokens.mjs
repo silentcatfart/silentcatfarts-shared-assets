@@ -9,8 +9,32 @@ const PLAYER_TOKEN = {
     "prototypeToken.displayName": CONST.TOKEN_DISPLAY_MODES.ALWAYS
 };
 
+// The system's Party actor (2.7.0+) gets our party token picture in place of the system's default one. Pictures
+// someone chose themselves are left alone.
+const PARTY_DEFAULT = "systems/dolmenwood/assets/party_default.webp";
+const PARTY_IMG = "artifacts/images/tokens/party-token.token.webp";
+const partyPicture = actor => ({
+    ...(!actor.img || actor.img === PARTY_DEFAULT ? { img: PARTY_IMG } : {}),
+    ...(!actor.prototypeToken?.texture?.src || actor.prototypeToken.texture.src === PARTY_DEFAULT ? { "prototypeToken.texture.src": PARTY_IMG } : {})
+});
+
 Hooks.on("preCreateActor", (actor, data, options, userId) => {
-    if (game.system.id !== "dolmenwood" || actor.type !== "Adventurer" || userId !== game.user.id) return;
+    if (game.system.id !== "dolmenwood" || userId !== game.user.id) return;
+    if (actor.type === "Party") {
+        const picture = partyPicture(actor);
+        if (Object.keys(picture).length) actor.updateSource(picture);
+        return;
+    }
+    if (actor.type !== "Adventurer") return;
     const missing = Object.fromEntries(Object.entries(PLAYER_TOKEN).filter(([path]) => !foundry.utils.hasProperty(data, path)));
     if (Object.keys(missing).length) actor.updateSource(missing);
+});
+
+// Parties that already exist with the default picture, e.g. "The Party" made by the system's 2.7.0 migration
+Hooks.once("ready", async () => {
+    if (game.system.id !== "dolmenwood" || game.user !== game.users.activeGM) return;
+    for (const party of game.actors.filter(a => a.type === "Party")) {
+        const picture = partyPicture(party);
+        if (Object.keys(picture).length) await party.update(picture);
+    }
 });

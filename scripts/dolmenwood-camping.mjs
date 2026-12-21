@@ -114,10 +114,21 @@ const BEDDING = ["No bedding", "Bedroll or tent", "Bedroll and tent"];
 const SETUP = { site: "Prepare site", wood: "Firewood", water: "Water", none: "None" };
 const EVENING = { cook: "Cook", entertain: "Entertain", none: "None" };
 
-// The party viewer's adventurers, else the selected tokens', else the players' characters
+// The active Party actor (system 2.7.0+): the only one, else the one chosen in the party viewer
+function activeParty() {
+    const parties = game.actors.filter(a => a.type === "Party");
+    if (parties.length < 2) return parties[0];
+    return parties.find(p => p.id === game.settings.get("dolmenwood", "activeParty")) ?? parties[0];
+}
+
+// The active party's adventurers, else the selected tokens', else the players' characters. Before system 2.7.0 the
+// party viewer kept its members in a setting; 2.7.0 moves them to a Party actor and stops updating that setting.
 function partyActors() {
-    const viewer = (game.settings.get("dolmenwood", "partyMembers") ?? [])
-        .map(e => game.scenes.get(e.sceneId)?.tokens.get(e.tokenId)?.actor);
+    const party = activeParty();
+    const viewer = party
+        ? (party._source.system.members ?? []).map(id => game.actors.get(id))
+        : (game.settings.settings.has("dolmenwood.partyMembers") ? game.settings.get("dolmenwood", "partyMembers") ?? [] : [])
+            .map(e => game.scenes.get(e.sceneId)?.tokens.get(e.tokenId)?.actor);
     const sources = [viewer, (canvas.tokens?.controlled ?? []).map(t => t.actor), game.users.filter(u => !u.isGM).map(u => u.character)];
     for (const list of sources) {
         const actors = [...new Map(list.filter(a => a?.type === "Adventurer").map(a => [a.uuid, a])).values()];
@@ -149,7 +160,7 @@ async function burnBundles(bundles) {
 export async function openCamp() {
     if (!game.user.isGM) return ui.notifications.warn("Only the GM can set up camp.");
     const actors = partyActors();
-    if (!actors.length) return ui.notifications.warn("Add the party to the party viewer (or select their tokens) first.");
+    if (!actors.length) return ui.notifications.warn("Add the characters to the Party actor (or select their tokens) first.");
     const dw = game.dolmenwood;
     const season = dw.getSeason(dw.worldTimeToCalendar(game.time.worldTime).monthKey);
     const weather = dw.getWeather() ?? {};
