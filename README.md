@@ -38,9 +38,8 @@ Needs the Dolmenwood system and the Dolmenwood Premium Game module.
 3. Run the **Apply World Settings** macro (Dolmenwood Macros), then reload. It sets the world to the baseline in
    `data/settings/dolmenwood.json`, including the Light Sources list and Augur's connections database. Run it after
    the Nexus import, so nothing overwrites the database setting afterwards. Light Sources lights the tokens, so the
-   baseline turns off the system's own torch and lantern lighting (Torches and Lanterns Light Tokens). The system
-   won't let a quantity drop below 1, so this module deletes the last torch, candle or oil flask when Light Sources
-   uses it up (otherwise it would light forever).
+   baseline turns off the system's own torch and lantern lighting (Torches and Lanterns Light Tokens). When Light Sources
+   uses up the last torch, candle or oil flask, it stays on the sheet at quantity 0 (Dolmenwood 2.7.1+).
 4. Create the users, then run **Set Up Player Hotbars** (Dolmenwood Macros). It puts Roll Ability Scores, Roll
    Character Details and Roll Starting Equipment on every player's hotbar, as launchers that always run the
    compendium's current version. Run it again after adding a player. Players build characters with those three, in
