@@ -62,3 +62,26 @@ night: everything after the set-up window happens on the one chat card it posts.
    sleepers and exhausts bad ones. The encounter check is whispered to the GM.
 
 Falling asleep on watch is an optional rule, and the macro always uses it.
+
+## Dolmenwood combat phases
+
+A bar at the top of the screen steps everyone through the round: declarations, initiative, then movement, missile, magic
+and melee for each side in initiative order, then morale (Player's Book p164–169). It uses the system's own groups, declarations and initiative, so the combat
+tracker works as usual. Don't run it alongside OSR Phase Overlay, which gave us the idea.
+
+1. Add the combatants. The bar offers the tracker's surprise, distance and reaction rolls and ticks off the ones made.
+   Reaction and morale rolls go to the GM only (a setting). If one side is surprised it can't act or roll initiative in the first round. Click
+   **Surprised** to change who is, e.g. when a side already knew the other was there. Then the GM clicks **Begin combat** on the bar (the tracker's own button wants initiative first).
+2. Declarations: a panel opens for each player to declare for their characters. The GM can set or correct anyone's.
+3. Initiative: a player can roll for their side, and the GM's button rolls for the sides that haven't. If sides tie, the
+   GM can click **Reroll tie** or carry on, and they act in the tracker's order.
+4. The GM steps through the phases. The round ends with morale when a side other than the party must check: at its
+   first casualty and when half of it is down (marked defeated), or for a creature on its own when first harmed and at a
+   quarter of its Hit Points. Morale 12 never checks, nor does a side that has passed twice. If a caster's spell is
+   disrupted, change their declaration to **Nothing**. After the last one the button starts the next round.
+
+Point at a portrait to light up its token, or click it to ping the token for everyone (for a hidden one, the GM's view only
+moves there).
+
+Drag the bar anywhere but its buttons to move it, or double-click the grip to put it back. **Dolmenwood Combat Phases** in the module settings
+turns it off for the world, and each user can stop the declarations panel opening by itself.
