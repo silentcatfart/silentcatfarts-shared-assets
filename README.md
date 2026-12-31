@@ -80,6 +80,9 @@ tracker works as usual. Don't run it alongside OSR Phase Overlay, which gave us 
    quarter of its Hit Points. Morale 12 never checks, nor does a side that has passed twice. If a caster's spell is
    disrupted, change their declaration to **Nothing**. After the last one the button starts the next round.
 
+The tokens of the acting side glow in their group's color. Turn off Foundry's own turn marker (the gear in the combat
+tracker), which only marks one of them. Each user can turn the glow off in the module settings.
+
 Point at a portrait to light up its token, or click it to ping the token for everyone (for a hidden one, the GM's view only
 moves there).
 

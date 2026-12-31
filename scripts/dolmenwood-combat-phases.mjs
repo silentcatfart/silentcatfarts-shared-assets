@@ -421,11 +421,44 @@ function onHover(event) {
     lit = token;
 }
 
+// A glow in the group's color around every token of the acting side, as the whole side acts together. It is a child of the
+// token, like Foundry's turn marker, so it moves and hides with it.
+const glows = new Map(); // token → its glow
+
+// SIDES colors are "var(--name, #hex)": the system's color if it sets one, else the hex
+function hexOf(color) {
+    const [, name, fallback] = color.match(/^var\((--[\w-]+), (#\w+)\)$/) ?? [];
+    const set = name ? getComputedStyle(document.body).getPropertyValue(name).trim() : color;
+    return parseInt((/^#[0-9a-f]{6}$/i.test(set) ? set : fallback ?? "#999999").slice(1), 16);
+}
+
+function glow(state) {
+    const side = state && canvas.ready && game.settings.get(MODULE, "combatPhasesGlow") ? state.sides.find(s => s.id === state.step.side && canAct(s)) : null;
+    const wanted = new Map((side?.members ?? []).filter(canSee).map(c => [c.token?.object, side.color]).filter(([token]) => token && !token.destroyed));
+    const keyOf = token => `${wanted.get(token)}:${token.w}:${token.h}`;
+    for (const [token, ring] of glows) {
+        if (!token.destroyed && !ring.destroyed && wanted.has(token) && ring.name === keyOf(token)) continue;
+        if (!ring.destroyed) ring.destroy();
+        glows.delete(token);
+    }
+    for (const [token, color] of wanted) {
+        if (glows.has(token)) continue;
+        const ring = new PIXI.Graphics();
+        const size = Math.max(token.w, token.h), step = size / 50;
+        // a solid ring just outside the token, fading outwards
+        [1, 0.5, 0.35, 0.22, 0.12, 0.06].forEach((alpha, i) => ring.lineStyle(step * 1.1, hexOf(color), alpha).drawCircle(token.w / 2, token.h / 2, size / 2 + step * (i + 0.5)));
+        ring.name = keyOf(token);
+        ring.eventMode = "none";
+        ring.zIndex = -1;
+        glows.set(token, token.addChildAt(ring, 0));
+    }
+}
+
 function render() {
     const combat = game.combat;
     const gm = game.user.isGM;
     const show = game.settings.get(MODULE, "combatPhases") && combat?.combatants.size && (combat.started || gm);
-    if (!show) { unlight(); root?.remove(); root = null; return; }
+    if (!show) { glow(null); unlight(); root?.remove(); root = null; return; }
     if (!root) {
         root = document.createElement("div");
         root.id = "dolmenwood-combat-phases";
@@ -438,12 +471,14 @@ function render() {
     }
     const handle = `<span class="dwp-button dwp-move" data-dwp-move ${tip("Drag to move, double-click to put back")}><i class="fa-solid fa-grip-vertical"></i></span>`;
     if (!combat.started) {
+        glow(null);
         root.innerHTML = `<div class="dwp-bar">${handle}<span class="dwp-status">Before combat</span>${["rollSurprise", "rollEncounterDistance", "rollReaction"].map(name =>
             checkButton(name, { done: !!checksOf(combat)[name], text: game.i18n.localize(CHECKS[name].title) })).join("")}${surprisedButton(combat)}${control("begin", "fa-swords", "", { text: "Begin combat", cls: "main" })}</div>`;
         place();
         return;
     }
     const state = read(combat);
+    glow(state);
     const { step, steps, index, mine, sides, due } = state;
     const declaring = step.phase === "declarations";
     const round = `${combat.id}:${combat.round}`;
@@ -543,11 +578,13 @@ if (globalThis.Hooks) {
             scope: "world", config: true, type: Boolean, default: true, onChange: refresh });
         game.settings.register(MODULE, "combatPhasesAsk", { name: "Open Declarations Each Round", hint: "Open the combat phases bar's declarations panel by itself at the start of each round.",
             scope: "client", config: true, type: Boolean, default: true });
+        game.settings.register(MODULE, "combatPhasesGlow", { name: "Glow Around the Acting Side", hint: "Light up every token on the side whose turn it is, in its group's color. Works best with Foundry's own turn marker turned off (in the combat tracker's settings).",
+            scope: "client", config: true, type: Boolean, default: true, onChange: refresh });
         game.settings.register(MODULE, "combatPhasesPrivate", { name: "Private Reaction and Morale Rolls", hint: "Show the GM's reaction rolls and morale checks to the GM only.",
             scope: "world", config: true, type: Boolean, default: true });
         game.settings.register(MODULE, "combatPhasesPosition", { scope: "client", config: false, type: Object, default: {} });
         for (const hook of ["createCombat", "updateCombat", "deleteCombat", "createCombatant", "updateCombatant", "deleteCombatant",
-            "updateToken", "updateActor", "updateActorDelta", "canvasReady", "renderCombatTracker"]) Hooks.on(hook, refresh);
+            "updateToken", "updateActor", "updateActorDelta", "drawToken", "canvasReady", "renderCombatTracker"]) Hooks.on(hook, refresh);
         Hooks.on("preCreateChatMessage", keepPrivate);
         Hooks.on("createChatMessage", noteCheck);
         window.addEventListener("resize", refresh);
