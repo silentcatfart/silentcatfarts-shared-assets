@@ -40,10 +40,19 @@ Needs the Dolmenwood system and the Dolmenwood Premium Game module.
    the Nexus import, so nothing overwrites the database setting afterwards. Light Sources lights the tokens, so the
    baseline turns off the system's own torch and lantern lighting (Torches and Lanterns Light Tokens). When Light Sources
    uses up the last torch, candle or oil flask, it stays on the sheet at quantity 0 (Dolmenwood 2.7.1+).
-4. Create the users, then run **Set Up Player Hotbars** (Dolmenwood Macros). It puts Roll Ability Scores, Roll
-   Character Details and Roll Starting Equipment on every player's hotbar, as launchers that always run the
-   compendium's current version. Run it again after adding a player. Players build characters with those three, in
-   that order (a GM must be online to hand out the starting kit).
+4. Create the users, then run **Seed Character** (Dolmenwood Macros) and pick the players. Each gets a blank Adventurer
+   named after their login, which they own, is set as their character and joins the active Party. Run it again after
+   adding a player.
+5. Players open their sheet and click the wizard hat in its title bar: the Premium Game's character creation wizard
+   (1.8.0+, Dolmenwood 2.9.0+) does the rest. The name step starts with their login name, so they should replace it. The
+   baseline sets the wizard's optional rules: sub-par characters, re-rolling 1s and 2s, buying equipment and moon signs on,
+   kindred-classes and customising skills off.
+
+The wizard rolls ability scores once. For a table that rolls several sets and keeps the best, players can drag **Roll
+Ability Scores** (Dolmenwood Player Macros) to their hotbar. Each run posts a set to chat. With the sheet open, click **Apply
+to Open Sheet** on the one to keep, before rolling in the wizard, which then shows those scores as already set.
+
+Our other character creation macros are gone. When a GM logs in, the module deletes the hotbar launchers they left in the world.
 
 The system's Party actor ("The Party") gets the party token picture (`artifacts/images/tokens/party-token.token.webp`)
 when it is created, and when a GM logs in while it still has the system's default picture.
@@ -80,8 +89,9 @@ tracker works as usual. Don't run it alongside OSR Phase Overlay, which gave us 
    quarter of its Hit Points. Morale 12 never checks, nor does a side that has passed twice. If a caster's spell is
    disrupted, change their declaration to **Nothing**. After the last one the button starts the next round.
 
-The tokens of the acting side glow in their group's color. Turn off Foundry's own turn marker (the gear in the combat
-tracker), which only marks one of them. Each user can turn the glow off in the module settings.
+The tokens of the acting side light up in their group's color: their dynamic rings turn and shimmer, with a halo that slowly
+brightens and dims (Foundry's Photosensitive Mode keeps the colors but stops the movement). The settings baseline turns off Foundry's own turn
+marker (the gear in the combat tracker), which only marks one of them. Each user can turn the glow off in the module settings.
 
 Point at a portrait to light up its token, or click it to ping the token for everyone (for a hidden one, the GM's view only
 moves there).

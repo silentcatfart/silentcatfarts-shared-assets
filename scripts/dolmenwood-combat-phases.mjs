@@ -421,9 +421,53 @@ function onHover(event) {
     lit = token;
 }
 
-// A glow in the group's color around every token of the acting side, as the whole side acts together. It is a child of the
-// token, like Foundry's turn marker, so it moves and hides with it.
-const glows = new Map(); // token → its glow
+// The acting side's tokens stand out in their group's color, as the whole side acts together. A token with a dynamic ring has
+// its ring recolored and animated with Foundry's own ring effects. Every token also gets a soft halo that slowly brightens and
+// dims: a child of the token, like Foundry's turn marker, so it moves and hides with it. All of it is only drawn on this
+// screen: the tokens themselves aren't changed. With Foundry's Photosensitive Mode on, the colors stay but nothing moves.
+const glows = new Map(); // token → its halo
+const acting = new Map(); // token → its side's color, as a number
+
+// Foundry asks each token for extra ring colors and effects through these two methods
+function wrapRings() {
+    const token = CONFIG.Token.objectClass.prototype;
+    const { getRingColors, getRingEffects } = token;
+    token.getRingColors = function() {
+        const colors = getRingColors.call(this);
+        if (!acting.has(this)) return colors;
+        const { Color } = foundry.utils;
+        const color = Color.from(acting.get(this));
+        // the gradient turns between these two, so the ring looks like a light going around it
+        return { ...colors, ring: color.mix(Color.from(0xFFFFFF), 0.25), background: color.mix(Color.from(0x000000), 0.6) };
+    };
+    token.getRingEffects = function() {
+        const effects = getRingEffects.call(this);
+        if (!acting.has(this) || canvas.photosensitiveMode) return effects;
+        const { RING_GRADIENT, BKG_WAVE } = CONFIG.Token.ring.ringClass.effects;
+        return [...effects, RING_GRADIENT, BKG_WAVE];
+    };
+}
+// The halo's center and size: the token's own size on the grid (half a square to a huge beast's many) times its Scale setting.
+// A dynamic ring is as wide as the token's shorter side. The document has the final size while a resize is still animating.
+function haloShape(token) {
+    const { width, height } = token.document.getSize();
+    const side = token.hasDynamicRing ? Math.min(width, height) : Math.max(width, height);
+    return { x: width / 2, y: height / 2, size: side * Math.abs(token.document.texture.scaleX || 1) };
+}
+const redrawRing = token => { if (!token.destroyed && token.hasDynamicRing && token.mesh) token.ring.configureVisuals(); };
+
+// One slow breath every 2.4 seconds, all together
+function breathe() {
+    const alpha = 0.7 + 0.3 * Math.cos(performance.now() / 2400 * 2 * Math.PI);
+    for (const halo of glows.values()) if (!halo.destroyed) halo.alpha = alpha;
+}
+let breathing = false;
+function setBreathing(on) {
+    if (on === breathing) return;
+    breathing = on;
+    if (on) canvas.app.ticker.add(breathe);
+    else canvas.app.ticker.remove(breathe);
+}
 
 // SIDES colors are "var(--name, #hex)": the system's color if it sets one, else the hex
 function hexOf(color) {
@@ -435,7 +479,15 @@ function hexOf(color) {
 function glow(state) {
     const side = state && canvas.ready && game.settings.get(MODULE, "combatPhasesGlow") ? state.sides.find(s => s.id === state.step.side && canAct(s)) : null;
     const wanted = new Map((side?.members ?? []).filter(canSee).map(c => [c.token?.object, side.color]).filter(([token]) => token && !token.destroyed));
-    const keyOf = token => `${wanted.get(token)}:${token.w}:${token.h}`;
+    const keyOf = token => [wanted.get(token), ...Object.values(haloShape(token))].join(":");
+    const changed = new Set();
+    for (const token of [...acting.keys()]) if (!wanted.has(token)) { acting.delete(token); changed.add(token); }
+    for (const [token, color] of wanted) {
+        if (acting.get(token) === hexOf(color)) continue;
+        acting.set(token, hexOf(color));
+        changed.add(token);
+    }
+    changed.forEach(redrawRing);
     for (const [token, ring] of glows) {
         if (!token.destroyed && !ring.destroyed && wanted.has(token) && ring.name === keyOf(token)) continue;
         if (!ring.destroyed) ring.destroy();
@@ -444,14 +496,15 @@ function glow(state) {
     for (const [token, color] of wanted) {
         if (glows.has(token)) continue;
         const ring = new PIXI.Graphics();
-        const size = Math.max(token.w, token.h), step = size / 50;
-        // a solid ring just outside the token, fading outwards
-        [1, 0.5, 0.35, 0.22, 0.12, 0.06].forEach((alpha, i) => ring.lineStyle(step * 1.1, hexOf(color), alpha).drawCircle(token.w / 2, token.h / 2, size / 2 + step * (i + 0.5)));
+        const { x, y, size } = haloShape(token), step = size / 45;
+        // a bright line just outside the token, fading outwards
+        [0.95, 0.6, 0.45, 0.33, 0.23, 0.15, 0.09, 0.04].forEach((alpha, i) => ring.lineStyle(step * 1.1, hexOf(color), alpha).drawCircle(x, y, size / 2 + step * (i + 0.5)));
         ring.name = keyOf(token);
         ring.eventMode = "none";
         ring.zIndex = -1;
         glows.set(token, token.addChildAt(ring, 0));
     }
+    setBreathing(glows.size > 0 && !canvas.photosensitiveMode);
 }
 
 function render() {
@@ -578,7 +631,7 @@ if (globalThis.Hooks) {
             scope: "world", config: true, type: Boolean, default: true, onChange: refresh });
         game.settings.register(MODULE, "combatPhasesAsk", { name: "Open Declarations Each Round", hint: "Open the combat phases bar's declarations panel by itself at the start of each round.",
             scope: "client", config: true, type: Boolean, default: true });
-        game.settings.register(MODULE, "combatPhasesGlow", { name: "Glow Around the Acting Side", hint: "Light up every token on the side whose turn it is, in its group's color. Works best with Foundry's own turn marker turned off (in the combat tracker's settings).",
+        game.settings.register(MODULE, "combatPhasesGlow", { name: "Glow Around the Acting Side", hint: "Light up and animate every token on the side whose turn it is, in its group's color. Works best with Foundry's own turn marker turned off (in the combat tracker's settings).",
             scope: "client", config: true, type: Boolean, default: true, onChange: refresh });
         game.settings.register(MODULE, "combatPhasesPrivate", { name: "Private Reaction and Morale Rolls", hint: "Show the GM's reaction rolls and morale checks to the GM only.",
             scope: "world", config: true, type: Boolean, default: true });
@@ -591,6 +644,7 @@ if (globalThis.Hooks) {
     });
     Hooks.once("ready", () => {
         if (game.system.id !== "dolmenwood") return;
+        wrapRings();
         render();
         console.log(`${MODULE} | Dolmenwood combat phases ready`);
     });

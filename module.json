@@ -1,7 +1,7 @@
 {
   "id": "silentcatfarts-shared-assets",
   "title": "Silentcatfart's Shared Assets",
-  "version": "2.23.0",
+  "version": "2.24.0",
   "compatibility": {
     "minimum": "13",
     "verified": "14"
@@ -16,6 +16,7 @@
   ],
   "esmodules": [
     "scripts/dolmenwood-ability-scores.mjs",
+    "scripts/dolmenwood-macro-cleanup.mjs",
     "scripts/dolmenwood-dark-sight.mjs",
     "scripts/dolmenwood-adventurer-tokens.mjs",
     "scripts/dolmenwood-polyglot.mjs",
@@ -472,6 +473,5 @@
   "description": "Personal Foundry VTT module for use with shadowdark, mosh, pirateborg, dnd5e, ose and dolmenwood",
   "url": "https://github.com/silentcatfart/silentcatfarts-shared-assets",
   "manifest": "https://github.com/silentcatfart/silentcatfarts-shared-assets/releases/latest/download/module.json",
-  "download": "https://github.com/silentcatfart/silentcatfarts-shared-assets/releases/latest/download/module.zip",
-  "socket": true
+  "download": "https://github.com/silentcatfart/silentcatfarts-shared-assets/releases/latest/download/module.zip"
 }

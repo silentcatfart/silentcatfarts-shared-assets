@@ -59,7 +59,7 @@
       "resource": "hp.value",
       "skipDefeated": false,
       "turnMarker": {
-        "enabled": true,
+        "enabled": false,
         "animation": "spin",
         "src": "systems/dolmenwood/assets/turn_tracker.webp",
         "disposition": false
@@ -236,6 +236,15 @@
     "light-sources.allowFreeForAllDrop": true,
     "light-sources.announceLit": true,
     "augur-nexus.connectionDatabaseJournalEntryId": "ZsZGZ7HIYemabZQf",
-    "dolmenwood-premiumgame.trinkets": true
+    "dolmenwood-premiumgame.trinkets": true,
+    "dolmenwood-premiumgame.characterRules": {
+      "subPar": true,
+      "hpReroll": true,
+      "buyEquipment": true,
+      "moonSigns": true,
+      "kindredClasses": false,
+      "customiseSkills": false,
+      "hiddenKindreds": []
+    }
   }
 }
