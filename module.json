@@ -1,7 +1,7 @@
 {
   "id": "silentcatfarts-shared-assets",
   "title": "Silentcatfart's Shared Assets",
-  "version": "2.24.0",
+  "version": "2.25.0",
   "compatibility": {
     "minimum": "13",
     "verified": "14"
@@ -21,10 +21,12 @@
     "scripts/dolmenwood-adventurer-tokens.mjs",
     "scripts/dolmenwood-polyglot.mjs",
     "scripts/dolmenwood-camping.mjs",
-    "scripts/dolmenwood-combat-phases.mjs"
+    "scripts/dolmenwood-combat-phases.mjs",
+    "scripts/dolmenwood-combat-hud.mjs"
   ],
   "styles": [
-    "styles/dolmenwood-combat-phases.css"
+    "styles/dolmenwood-combat-phases.css",
+    "styles/dolmenwood-combat-hud.css"
   ],
   "packs": [
     {

@@ -626,6 +626,9 @@ function onDrag(event) {
 if (globalThis.Hooks) {
     Hooks.once("init", () => {
         if (game.system.id !== "dolmenwood") return;
+        // for the combat HUD, which shows what the current phase is for
+        const self = game.modules.get(MODULE);
+        self.api = { ...self.api, combatState: read };
         const refresh = foundry.utils.debounce(() => { if (game.ready) render(); }, 50);
         game.settings.register(MODULE, "combatPhases", { name: "Dolmenwood Combat Phases", hint: "Show a bar that steps through each combat round: declarations, initiative, then each side's movement, missile, magic and melee, then morale.",
             scope: "world", config: true, type: Boolean, default: true, onChange: refresh });

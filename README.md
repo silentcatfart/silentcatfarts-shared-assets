@@ -98,3 +98,19 @@ moves there).
 
 Drag the bar anywhere but its buttons to move it, or double-click the grip to put it back. **Dolmenwood Combat Phases** in the module settings
 turns it off for the world, and each user can stop the declarations panel opening by itself.
+
+## Dolmenwood combat HUD
+
+Once combat begins, each player gets a bar above the macro bar with their character's equipped weapons, memorized spells, glamours,
+runes, and wands or scrolls. The GM gets it for the selected token, with a creature's attacks. What the current phase is for stands out; the
+rest is dimmed but still works.
+
+1. Target a token.
+2. Click a weapon or attack. The system's own menus open (normal or charge, range, modifiers, Save as Macro), and it rolls as it does
+   from the sheet. **Unarmed** also has Push. Right-click a weapon to roll only the attack or only the damage.
+3. Click a spell to cast it or read it. Casting uses it up, as on the sheet.
+
+Drag the bar by the portrait to move it, or double-click the portrait to put it back.
+
+If it causes trouble, turn off **Dolmenwood Combat HUD** in the module settings (GM only, for everyone, no reload) and use the sheets. It
+relies on the system's internal files, so check it after a system update.
